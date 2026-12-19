@@ -61,6 +61,14 @@ textarea{width:100%;min-height:96px;border:1.5px solid #E0D6D9;border-radius:11p
 .secrow b{color:#6E1F2E}
 footer{position:fixed;bottom:0;left:0;right:0;max-width:390px;margin:0 auto;background:#FCFAFB;border-top:1px solid #EEE6E8;padding:9px 14px}
 footer .btn{width:100%;margin:0}
+
+.lsec{max-width:390px;margin:0 auto;padding:6px 14px 84px}
+.lsec .lh{font-size:12px;font-weight:700;color:#6E1F2E;margin:0 0 8px}
+.lsec a.lrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EEE6E8;border-right:5px solid #3E5F8A;border-radius:14px;padding:11px 12px;margin-bottom:8px;text-decoration:none;color:#25131A;box-shadow:0 1px 4px rgba(37,19,26,.07)}
+.lsec a.lrow:active{background:#FAF4F6}
+.lsec .ln{flex:0 0 26px;height:26px;border-radius:50%;background:#6E1F2E;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lsec .lnm{flex:1;font-size:13.5px;font-weight:600;line-height:1.5}
+.lsec .lp{font-size:11.5px;color:#8A7A80;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -132,7 +140,7 @@ function finish(){
   const secs={};
   QS.forEach((q,k)=>{ secs[q.secname]=secs[q.secname]||{ok:0,n:0}; secs[q.secname].n++; if(state[k].ok) secs[q.secname].ok++; });
   const msg = pct>=80?'ممتاز، أتقنت الوحدة':(pct>=60?'جيد، راجع الأقسام الأقل درجة':'راجع الأقسام التي أخفقت فيها وأعد المحاولة');
-  let h='<div class="res"><div class="big">'+ar(ok)+' من '+ar(tot)+'</div><div class="pct">'+ar(pct)+'٪</div><div class="hint">لكل سؤال درجة واحدة · '+msg+'</div></div>';
+  let h='<div class="res"><div class="big">'+ar(ok)+' صح من '+ar(tot)+'</div><div class="pct">'+ar(pct)+'٪</div><div class="hint">لكل سؤال درجة واحدة · '+msg+'</div></div>';
   h+='<div class="secbox">'+Object.keys(secs).map(k=>'<div class="secrow"><span>'+k+'</span><span><b>'+ar(secs[k].ok)+'</b> من '+ar(secs[k].n)+'</span></div>').join('')+'</div>';
   main.innerHTML=h; foot.innerHTML='<button class="btn" onclick="restart()">أعد من البداية</button><a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="../../unit5/">مراجعة الوحدة كاملة</a>';
   bar.style.width='100%'; qno.textContent='النتيجة'; chip.textContent='الدرس الأول';
@@ -143,7 +151,7 @@ const demo=new URLSearchParams(location.search).get('demo');
 try{
   if(demo==='mcq'){ const k=QS.findIndex(q=>q.opts&&q.opts.length); if(k>=0){ i=k; render(); pick((QS[k].correct+1)%4); } else render(); }
   else if(demo==='short'){ const k=QS.findIndex(q=>!q.opts.length); if(k>=0){ i=k; render(); const ta=document.getElementById('ta'); if(ta) ta.value='إجابة تجريبية للفحص.'; showAns(); } else render(); }
-  else if(demo==='result'){ QS.forEach((q,k)=>{ state[k]={done:true, ok:(k%4!==3)}; }); finish(); }
+  else if(demo==='result'){ const want=new URLSearchParams(location.search).get('ok'); QS.forEach((q,k)=>{ state[k]={done:true, ok:(want!==null? k<Number(want) : (k%4!==3))}; }); finish(); }
   else render();
 }catch(e){ render(); }
 </script>
