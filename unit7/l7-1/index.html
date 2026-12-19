@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- قالب الملف التفاعلي: البيانات التجريبية في const QS أدناه. استبدلها بأسئلة وحدتك بنفس المفاتيح: sec, secname, label, body, opts, correct, ans, src, expl, origtext. correct = ترتيب الخيار الصحيح (0-3) أو null للسؤال المقالي. origtext اختياري: سطر رمادي صغير تحت السؤال لدرجة الوزارة/الكتاب الأصلية. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مراجعة الدرس — توزيع المياه على الأرض | الوحدة السابعة</title>
@@ -12,7 +13,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#FCFAFB;color:#25131A;font-family:'Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl}
 .app{max-width:390px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:#FCFAFB}
-header{position:sticky;top:0;z-index:5;background:#6E1F2E;color:#fff;padding:10px 14px 12px}
+header{position:sticky;top:0;z-index:5;background:#C06A80;color:#fff;padding:10px 14px 12px}
 header h1{font-size:15px;margin:0;font-weight:700;line-height:1.4}
 header .sub{font-size:11px;opacity:.92;margin-top:3px;line-height:1.5}
 .bar{height:6px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:9px;overflow:hidden}
@@ -22,11 +23,11 @@ main{flex:1;padding:12px 14px 96px}
 .card{background:#fff;border-radius:14px;border-right:5px solid #3E5F8A;padding:12px;box-shadow:0 1px 4px rgba(37,19,26,.07)}
 .card.min{border-right-color:#A32A1C}
 .lab{display:inline-block;background:#EDF1F8;color:#3E5F8A;font-size:11px;font-weight:700;border-radius:20px;padding:2px 10px}
-.card.min .lab{background:#F7E2DC;color:#A32A1C}
+.card.min .lab{background:#F7E2DC;color:#8E3F55}
 .origmark{font-size:10.5px;color:#8A7A80;margin-top:7px}
 .qt{font-size:14px;line-height:1.8;margin-top:9px;font-weight:600}
 table.tbl{width:100%;border-collapse:collapse;font-size:11px;margin-top:9px}
-table.tbl th{background:#6E1F2E;color:#fff;padding:5px 3px;font-weight:700}
+table.tbl th{background:#C06A80;color:#fff;padding:5px 3px;font-weight:700}
 table.tbl td{border:1px solid #E7DDE0;padding:4px 3px;text-align:center}
 img.fig{max-width:100%;height:auto;border-radius:9px;margin-top:9px;border:1px solid #E7DDE0}
 .f{direction:ltr;display:inline-block;unicode-bidi:isolate}
@@ -41,9 +42,12 @@ button.opt.bad{border-color:#A32A1C;background:#FBEAE6}
 button.opt.bad .bd{background:#A32A1C;color:#fff}
 button.opt:disabled{cursor:default}
 textarea{width:100%;min-height:96px;border:1.5px solid #E0D6D9;border-radius:11px;padding:10px;font:inherit;font-size:13px;line-height:1.7;margin-top:10px;resize:vertical;background:#fff}
-.btn{background:#6E1F2E;color:#fff;border:0;border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;font-size:13px;margin-top:11px;cursor:pointer}
-.btn.ghost{background:#fff;color:#6E1F2E;border:1.5px solid #6E1F2E}
+.btn{background:#8E3F55;color:#fff;border:0;border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;font-size:13px;margin-top:11px;cursor:pointer}
+.btn.ghost{background:#fff;color:#8E3F55;border:1.5px solid #8E3F55}
 .btn.ok{background:#1E7A46}
+.btn.mid{background:#B98413}
+.row3{display:flex;gap:6px}
+.row3 .btn{flex:1;font-size:12px;padding:9px 6px}
 .btn.bad{background:#A32A1C}
 .row{display:flex;gap:9px}
 .row .btn{flex:1}
@@ -53,14 +57,22 @@ textarea{width:100%;min-height:96px;border:1.5px solid #E0D6D9;border-radius:11p
 .src{font-size:10px;color:#7A6A70;margin-top:9px;line-height:1.6}
 .hint{font-size:11.5px;color:#6E5A62;margin-top:9px}
 .res{text-align:center;padding:6px 0}
-.big{font-size:36px;font-weight:900;color:#6E1F2E;line-height:1.1}
+.big{font-size:36px;font-weight:900;color:#8E3F55;line-height:1.1}
 .pct{font-size:14px;color:#3E5F8A;font-weight:700;margin-top:2px}
 .secbox{margin-top:14px;background:#fff;border-radius:14px;padding:11px 12px;box-shadow:0 1px 4px rgba(37,19,26,.07)}
 .secrow{display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;border-bottom:1px dashed #E7DDE0}
 .secrow:last-child{border:0}
-.secrow b{color:#6E1F2E}
+.secrow b{color:#8E3F55}
 footer{position:fixed;bottom:0;left:0;right:0;max-width:390px;margin:0 auto;background:#FCFAFB;border-top:1px solid #EEE6E8;padding:9px 14px}
 footer .btn{width:100%;margin:0}
+
+.lsec{max-width:390px;margin:0 auto;padding:6px 14px 84px}
+.lsec .lh{font-size:12px;font-weight:700;color:#8E3F55;margin:0 0 8px}
+.lsec a.lrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EEE6E8;border-right:5px solid #3E5F8A;border-radius:14px;padding:11px 12px;margin-bottom:8px;text-decoration:none;color:#25131A;box-shadow:0 1px 4px rgba(37,19,26,.07)}
+.lsec a.lrow:active{background:#FAF4F6}
+.lsec .ln{flex:0 0 26px;height:26px;border-radius:50%;background:#8E3F55;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lsec .lnm{flex:1;font-size:13.5px;font-weight:600;line-height:1.5}
+.lsec .lp{font-size:11.5px;color:#8A7A80;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -132,7 +144,7 @@ function finish(){
   const secs={};
   QS.forEach((q,k)=>{ secs[q.secname]=secs[q.secname]||{ok:0,n:0}; secs[q.secname].n++; if(state[k].ok) secs[q.secname].ok++; });
   const msg = pct>=80?'ممتاز، أتقنت الوحدة':(pct>=60?'جيد، راجع الأقسام الأقل درجة':'راجع الأقسام التي أخفقت فيها وأعد المحاولة');
-  let h='<div class="res"><div class="big">'+ar(ok)+' من '+ar(tot)+'</div><div class="pct">'+ar(pct)+'٪</div><div class="hint">لكل سؤال درجة واحدة · '+msg+'</div></div>';
+  let h='<div class="res"><div class="big">'+ar(ok)+' صح من '+ar(tot)+'</div><div class="pct">'+ar(pct)+'٪</div><div class="hint">لكل سؤال درجة واحدة · '+msg+'</div></div>';
   h+='<div class="secbox">'+Object.keys(secs).map(k=>'<div class="secrow"><span>'+k+'</span><span><b>'+ar(secs[k].ok)+'</b> من '+ar(secs[k].n)+'</span></div>').join('')+'</div>';
   main.innerHTML=h; foot.innerHTML='<button class="btn" onclick="restart()">أعد من البداية</button><a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="../../unit7/">مراجعة الوحدة كاملة</a>';
   bar.style.width='100%'; qno.textContent='النتيجة'; chip.textContent='الدرس الأول';
@@ -143,7 +155,7 @@ const demo=new URLSearchParams(location.search).get('demo');
 try{
   if(demo==='mcq'){ const k=QS.findIndex(q=>q.opts&&q.opts.length); if(k>=0){ i=k; render(); pick((QS[k].correct+1)%4); } else render(); }
   else if(demo==='short'){ const k=QS.findIndex(q=>!q.opts.length); if(k>=0){ i=k; render(); const ta=document.getElementById('ta'); if(ta) ta.value='إجابة تجريبية للفحص.'; showAns(); } else render(); }
-  else if(demo==='result'){ QS.forEach((q,k)=>{ state[k]={done:true, ok:(k%4!==3)}; }); finish(); }
+  else if(demo==='result'){ const want=new URLSearchParams(location.search).get('ok'); QS.forEach((q,k)=>{ state[k]={done:true, ok:(want!==null? k<Number(want) : (k%4!==3))}; }); finish(); }
   else render();
 }catch(e){ render(); }
 </script>
