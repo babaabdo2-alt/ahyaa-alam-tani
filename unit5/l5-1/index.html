@@ -147,13 +147,7 @@ function finish(){
   window.scrollTo(0,0);
 }
 function restart(){ i=0; state=QS.map(()=>({done:false,ok:false})); render(); window.scrollTo(0,0); }
-const demo=new URLSearchParams(location.search).get('demo');
-try{
-  if(demo==='mcq'){ const k=QS.findIndex(q=>q.opts&&q.opts.length); if(k>=0){ i=k; render(); pick((QS[k].correct+1)%4); } else render(); }
-  else if(demo==='short'){ const k=QS.findIndex(q=>!q.opts.length); if(k>=0){ i=k; render(); const ta=document.getElementById('ta'); if(ta) ta.value='إجابة تجريبية للفحص.'; showAns(); } else render(); }
-  else if(demo==='result'){ const want=new URLSearchParams(location.search).get('ok'); QS.forEach((q,k)=>{ state[k]={done:true, ok:(want!==null? k<Number(want) : (k%4!==3))}; }); finish(); }
-  else render();
-}catch(e){ render(); }
+render();
 </script>
 </body>
 </html>
