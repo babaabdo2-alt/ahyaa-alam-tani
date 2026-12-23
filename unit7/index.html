@@ -73,6 +73,26 @@ footer .btn{width:100%;margin:0}
 .lsec .ln{flex:0 0 26px;height:26px;border-radius:50%;background:#8E3F55;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .lsec .lnm{flex:1;font-size:13.5px;font-weight:600;line-height:1.5}
 .lsec .lp{font-size:11.5px;color:#8A7A80;white-space:nowrap}
+
+.mcard{border-right-color:#8E3F55}
+.mcard .lab{background:#F3EDEF;color:#8E3F55}
+.mhint{font-size:11.5px;color:#8A7A80;margin-top:7px;line-height:1.6}
+.mcols{display:flex;gap:8px;margin-top:10px;align-items:flex-start}
+.mcol{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+button.mt,button.md{font:inherit;text-align:right;background:#fff;border:1.5px solid #E0D6D9;border-radius:10px;padding:8px 9px;cursor:pointer;color:#25131A;transition:background .15s,border-color .15s}
+button.mt{font-size:12.5px;font-weight:700;line-height:1.5}
+button.md{font-size:11.5px;line-height:1.6}
+button.mt.sel{border-color:#8E3F55;background:#F6EEF0;box-shadow:0 0 0 2px rgba(0,0,0,.05)}
+button.mt.ok,button.md.ok{border-color:#1E7A46;background:#E9F6EE;color:#1E7A46;opacity:.85;cursor:default}
+button.md.bad{border-color:#A32A1C;background:#FBEAE6}
+button.mt.off,button.md.off{opacity:.45;background:#F7F4F5;border-style:dashed}
+.mscore{margin-top:11px;font-size:12px;font-weight:700;color:#8E3F55;text-align:center}
+.mmsg{margin-top:8px;font-size:11.5px;text-align:center;color:#A32A1C;min-height:16px}
+.msol{margin-top:11px}
+.msol .mrow{display:flex;gap:7px;align-items:baseline;font-size:11.5px;line-height:1.6;padding:6px 0;border-bottom:1px dashed #EEE6E8}
+.msol .mrow b{flex:0 0 auto;font-weight:700}
+.msol .mrow .mp{flex:0 0 auto;font-size:10.5px;color:#8A7A80}
+.msol .mrow .md2{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -156,6 +176,94 @@ function finish(){
 }
 function restart(){ i=0; state=QS.map(()=>({done:false,ok:false,pts:0})); render(); window.scrollTo(0,0); }
 render();
+
+/* ===== قسم التوصيل ===== */
+var MATCH={accent:'#8E3F55',pairs:[["طبقة المياه الجوفية", "صخور منفذة تُخزّن المياه في مسامها.", "٢٥٣"], ["منسوب المياه الجوفية", "الحد بين التربة والمنطقة المشبعة.", "٢٥٣"], ["الأمن المائي", "القدرة على الحصول على مياه نظيفة كافية.", "٢٧٤"], ["تداخل المياه المالحة", "تقدم المياه المالحة إلى الطبقة الجوفية العذبة.", "٢٧٤"], ["التحلية", "جعل المياه المالحة صالحة للشرب.", "٢٩٧"]]};
+var MORDER=[2, 0, 4, 1, 3];
+var mstate={ok:0,used:false,sel:null,finished:false};
+var matching=false;
+function startMatch(){ matching=true; mstate={ok:0,used:false,sel:null,finished:false}; renderMatch(); window.scrollTo(0,0); }
+function renderMatch(){
+  let h='<div class="card mcard"><span class="lab">توصيل · خمسة أزواج</span>';
+  h+='<div class="mhint">اضغط المصطلح أولًا، ثم اضغط التعريف الذي يطابقه.</div>';
+  h+='<div class="mcols"><div class="mcol" id="mterms">';
+  MATCH.pairs.forEach((p,k)=>{ h+='<button class="mt" data-k="'+k+'" onclick="mPickTerm('+k+')">'+p[0]+'</button>'; });
+  h+='</div><div class="mcol" id="mdefs">';
+  MORDER.forEach(k=>{ h+='<button class="md" data-k="'+k+'" onclick="mPickDef('+k+')">'+MATCH.pairs[k][1]+'</button>'; });
+  h+='</div></div><div class="mscore" id="mscore">٠ صح من ٥</div><div class="mmsg" id="mmsg"></div><div id="mreveal"><button class="btn ghost" onclick="revealMatch()">اعرض الإجابة</button></div><div id="msol"></div></div>';
+  main.innerHTML=h; foot.innerHTML='';
+  progress();
+}
+function mSetScore(){ document.getElementById('mscore').textContent=ar(mstate.ok)+' صح من '+ar(MATCH.pairs.length); }
+function mPickTerm(k){
+  if(mstate.finished) return;
+  const b=main.querySelector('button.mt[data-k="'+k+'"]');
+  if(!b||b.classList.contains('ok')) return;
+  main.querySelectorAll('button.mt').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel'); mstate.sel=k;
+  document.getElementById('mmsg').textContent='';
+}
+function mPickDef(k){
+  if(mstate.finished) return;
+  const d=main.querySelector('button.md[data-k="'+k+'"]');
+  if(!d||d.classList.contains('ok')) return;
+  if(mstate.sel===null){ document.getElementById('mmsg').textContent='اختر المصطلح أولًا.'; return; }
+  const t=main.querySelector('button.mt[data-k="'+mstate.sel+'"]');
+  if(k===mstate.sel){
+    t.classList.remove('sel'); t.classList.add('ok'); d.classList.add('ok');
+    t.disabled=true; d.disabled=true;
+    mstate.ok++; mstate.sel=null; mSetScore();
+    document.getElementById('mmsg').textContent='';
+    if(mstate.ok===MATCH.pairs.length){ mstate.finished=true; mDone(); }
+  } else {
+    d.classList.add('bad'); document.getElementById('mmsg').textContent='مش مطابق — جرّب تعريفًا آخر.';
+    setTimeout(()=>d.classList.remove('bad'),700);
+  }
+}
+function mDone(){
+  mSetScore();
+  document.getElementById('mmsg').textContent='خلصت التوصيل — '+ar(mstate.ok)+' صح من '+ar(MATCH.pairs.length);
+  foot.innerHTML='<button class="btn" onclick="finish()">اعرض نتيجتي</button>';
+  progress();
+}
+function revealMatch(){
+  if(mstate.finished) return;
+  mstate.used=true; mstate.finished=true;
+  document.getElementById('mreveal').style.display='none';
+  main.querySelectorAll('button.mt,button.md').forEach(b=>{ b.classList.remove('sel'); b.disabled=true; if(!b.classList.contains('ok')) b.classList.add('off'); });
+  let h='<div class="ans"><h4>الأزواج الصحيحة</h4><div class="msol">';
+  MATCH.pairs.forEach((p,k)=>{ h+='<div class="mrow"><b>'+p[0]+'</b><span class="mp">ص '+p[2]+'</span><span class="md2">'+p[1]+'</span></div>'; });
+  h+='</div></div><div class="hint">رقم الصفحة هو صفحة كارت «مصطلحات الدرس» في الكتاب.</div>';
+  document.getElementById('msol').innerHTML=h;
+  foot.innerHTML='<button class="btn" onclick="finish()">اعرض نتيجتي</button>';
+  progress();
+}
+function progress(){
+  const tot=QS.length+(MATCH?MATCH.pairs.length:0);
+  const doneN=state.filter(s=>s.done).length+(mstate?mstate.ok:0);
+  bar.style.width=(doneN/tot*100)+'%';
+  if(matching&&mstate&&MATCH){ qno.textContent='توصيل '+ar(mstate.ok)+' من '+ar(MATCH.pairs.length); chip.textContent='توصيل'; }
+  else { qno.textContent='سؤال '+ar(i+1)+' من '+ar(QS.length); chip.textContent=QS[i].secname; }
+}
+function nextBtn(){
+  foot.innerHTML=(i<QS.length-1)
+    ?'<button class="btn" onclick="next()">التالي ←</button>'
+    :'<button class="btn" onclick="startMatch()">التالي: توصيل ←</button>';
+}
+function finish(){
+  const okAll=state.filter(s=>s.ok).length+(mstate?mstate.ok:0), tot=QS.length+MATCH.pairs.length;
+  const pct=Math.round(okAll/tot*100);
+  const secs={};
+  QS.forEach((q,k)=>{ secs[q.secname]=secs[q.secname]||{ok:0,n:0}; secs[q.secname].n++; if(state[k].ok) secs[q.secname].ok++; });
+  secs['توصيل']={ok:(mstate?mstate.ok:0),n:MATCH.pairs.length};
+  const msg = pct>=80?'ممتاز، أتقنت الوحدة':(pct>=60?'جيد، راجع الأقسام الأقل درجة':'راجع الأقسام التي أخفقت فيها وأعد المحاولة');
+  let h='<div class="res"><div class="big">'+ar(okAll)+' صح من '+ar(tot)+'</div><div class="pct">'+ar(pct)+'٪</div><div class="hint">لكل سؤال درجة واحدة · '+msg+'</div></div>';
+  h+='<div class="secbox">'+Object.keys(secs).map(k=>'<div class="secrow"><span>'+k+'</span><span><b>'+ar(secs[k].ok)+'</b> من '+ar(secs[k].n)+'</span></div>').join('')+'</div>';
+  main.innerHTML=h; foot.innerHTML='<button class="btn" onclick="restart()">أعد من البداية</button>';
+  bar.style.width='100%'; qno.textContent='النتيجة'; chip.textContent='مراجعة الوحدة';
+  window.scrollTo(0,0);
+}
+function restart(){ i=0; state=QS.map(()=>({done:false,ok:false})); matching=false; mstate={ok:0,used:false,sel:null,finished:false}; render(); window.scrollTo(0,0); }
 </script>
 </body>
 </html>
